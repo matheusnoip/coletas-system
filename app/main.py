@@ -1,19 +1,20 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from fastapi.responses import HTMLResponse
 
 app = FastAPI()
 
-# Pasta static
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
-# Templates HTML
 templates = Jinja2Templates(directory="app/templates")
 
 
-@app.get("/")
-def home():
-    return {
-        "status": "online",
-        "mensagem": "Sistema funcionando!"
-    }
+@app.get("/", response_class=HTMLResponse)
+async def home(request: Request):
+    return templates.TemplateResponse(
+        "index.html",
+        {
+            "request": request
+        }
+    )
