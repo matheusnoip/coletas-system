@@ -1,21 +1,19 @@
-
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
-app = FastAPI(title="Sistema de Coletas")
+app = FastAPI()
 
-from pathlib import Path
+# Pasta static
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
-BASE_DIR = Path(__file__).resolve().parent
+# Templates HTML
+templates = Jinja2Templates(directory="app/templates")
 
-app.mount(
-    "/static",
-    StaticFiles(directory=BASE_DIR / "static"),
-    name="static"
 
 @app.get("/")
 def home():
     return {
         "status": "online",
-        "sistema": "Sistema de Coletas"
+        "mensagem": "Sistema funcionando!"
     }
